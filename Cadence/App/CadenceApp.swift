@@ -25,22 +25,16 @@ enum Route: Hashable {
 }
 
 struct RootView: View {
-    /// Set once the person gets past the welcome screen. Replaced by a real Strava
-    /// session when sign-in is added.
-    @AppStorage("hasStarted") private var hasStarted = false
     @State private var path: [Route] = []
     @Environment(ActivityStore.self) private var store
 
     var body: some View {
         NavigationStack(path: $path) {
             Group {
-                if hasStarted {
+                if store.isConnected {
                     ActivityListView()
                 } else {
-                    WelcomeView(
-                        onConnect: { hasStarted = true },
-                        onTrySample: { activity in path.append(.editor(activity)) }
-                    )
+                    WelcomeView(onTrySample: { activity in path.append(.editor(activity)) })
                 }
             }
             .navigationDestination(for: Route.self) { route in
@@ -51,5 +45,7 @@ struct RootView: View {
             }
         }
         .task { await store.refresh() }
+        // Leaves any sample run open on screen when the person connects or disconnects.
+        .onChange(of: store.isConnected) { path = [] }
     }
 }

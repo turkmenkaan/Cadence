@@ -1,0 +1,6 @@
+// Build settings for the app target. The Strava keys come from ../Secrets.xcconfig, which
+// is not in git: without it the app still builds and runs on sample data.
+STRAVA_CLIENT_ID =
+STRAVA_CLIENT_SECRET =
+
+#include? "../Secrets.xcconfig"

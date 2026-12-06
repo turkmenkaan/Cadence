@@ -1,9 +1,12 @@
+import AuthenticationServices
 import SwiftUI
 
 struct WelcomeView: View {
-    var onConnect: () -> Void
     var onTrySample: (Activity) -> Void
     @Environment(ActivityStore.self) private var store
+    @Environment(\.webAuthenticationSession) private var webAuthenticationSession
+    @State private var isConnecting = false
+    @State private var connectError: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -38,9 +41,24 @@ struct WelcomeView: View {
             Spacer(minLength: 0)
 
             VStack(spacing: 8) {
+                if let message = connectError ?? store.notice {
+                    Text(message)
+                        .font(.system(size: 13))
+                        .foregroundStyle(Theme.heart)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                        .padding(.bottom, 4)
+                }
                 // Placeholder: the real app must use Strava's official button image.
-                Button("Connect with Strava", action: onConnect)
-                    .buttonStyle(PrimaryButtonStyle(fill: Theme.strava, label: .white))
+                Button(action: connect) {
+                    if isConnecting {
+                        ProgressView().tint(.white)
+                    } else {
+                        Text("Connect with Strava")
+                    }
+                }
+                .buttonStyle(PrimaryButtonStyle(fill: Theme.strava, label: .white))
+                .disabled(isConnecting)
                 Button("Try it with a sample run") {
                     if let sample = store.activities.first { onTrySample(sample) }
                 }
@@ -57,6 +75,24 @@ struct WelcomeView: View {
         .padding(.bottom, 8)
         .background(Theme.ground)
         .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private func connect() {
+        connectError = nil
+        isConnecting = true
+        Task {
+            defer { isConnecting = false }
+            do {
+                try await store.connect { url, scheme in
+                    try await webAuthenticationSession.authenticate(using: url, callbackURLScheme: scheme,
+                                                                    preferredBrowserSession: .shared)
+                }
+            } catch ASWebAuthenticationSessionError.canceledLogin {
+                // The person closed Strava's page: nothing to say.
+            } catch {
+                connectError = ActivityStore.message(for: error)
+            }
+        }
     }
 }
 

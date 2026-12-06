@@ -55,6 +55,14 @@ struct Activity: Identifiable, Codable, Hashable {
         decoder.dateDecodingStrategy = .iso8601
         return decoder
     }
+
+    /// The match for `decoder`, for saving activities on the phone.
+    static var encoder: JSONEncoder {
+        let encoder = JSONEncoder()
+        encoder.keyEncodingStrategy = .convertToSnakeCase
+        encoder.dateEncodingStrategy = .iso8601
+        return encoder
+    }
 }
 
 extension Activity {

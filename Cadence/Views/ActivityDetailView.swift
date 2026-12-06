@@ -2,8 +2,14 @@ import MapKit
 import SwiftUI
 
 struct ActivityDetailView: View {
-    let activity: Activity
+    @State private var activity: Activity
+    @State private var isLoadingSplits = false
+    @Environment(ActivityStore.self) private var store
     @AppStorage(DistanceUnit.storageKey) private var unit: DistanceUnit = .regionDefault
+
+    init(activity: Activity) {
+        _activity = State(initialValue: activity)
+    }
 
     var body: some View {
         ScrollView {
@@ -11,6 +17,13 @@ struct ActivityDetailView: View {
                 titleRow
                 map
                 statsGrid
+                if isLoadingSplits {
+                    HStack(spacing: 8) {
+                        ProgressView()
+                        Text("Loading splits…").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 64)
+                }
                 if !activity.fullSplits(unit).isEmpty { splitsSection }
                 if elevationProfile.count > 2 { elevationSection }
                 if heartRates.count > 1 { heartRateSection }
@@ -20,6 +33,11 @@ struct ActivityDetailView: View {
         }
         .background(Theme.ground)
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: activity.id) {
+            isLoadingSplits = activity.splitsMetric == nil && store.isConnected
+            activity = await store.detailed(activity)
+            isLoadingSplits = false
+        }
         .safeAreaInset(edge: .bottom) {
             NavigationLink(value: Route.editor(activity)) {
                 Text("Create graphic")
