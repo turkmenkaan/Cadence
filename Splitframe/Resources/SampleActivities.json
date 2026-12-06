@@ -1,0 +1,921 @@
+[
+ {
+  "id": 1001,
+  "name": "Morning Run",
+  "sport_type": "Run",
+  "start_date_local": "2026-12-05T07:12:00Z",
+  "distance": 10020.0,
+  "moving_time": 3161,
+  "elapsed_time": 3201,
+  "total_elevation_gain": 86.0,
+  "map": {
+   "summary_polyline": "odq~H{mz\\_CgBcC{@eCQcCXaC|@yB~AuBzBoBnCgB|CcBfD_BlDyApDwApDuApDqAtDoAxDkA`EcAfE}@pEq@zEg@fFWlFIrFBvFRtF`@nFj@dFp@zEt@nEt@`En@vDh@nDZlDNnD?vDKfEYvEa@nFe@fGg@|Ga@rHW`IKhIFfI\\|Hp@dHjAhG~A~EpBnDbC~BnCfAvCTxCYzCcAtCeBlC}BfCmC|BqCrBmCjBcCdBsB`B_B|AmA|A{@~Ak@~Aa@bB_@dB_@dBg@fBq@dBcA`BsA|AeBxAwBrAeCnAsChA}CdAeDdAgDdAmDdAmDhAoDnAuDpAyDrAeEvAoEtA}EnAkFfA{Fz@iGh@sGT{G?yGYuGu@eGmAsFeBwEyByDiCwCuCwByCsA{Cy@uCc@mCUaCQsBScBc@uAw@iAsAaAqBy@qCw@oDy@kE_A}EeAgFoAiF{AaFeBmEqBqDyBoC"
+  },
+  "splits_metric": [
+   {
+    "distance": 1000.0,
+    "elapsed_time": 324,
+    "moving_time": 324,
+    "average_speed": 3.086,
+    "split": 1,
+    "elevation_difference": 4.0,
+    "average_heartrate": 141
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 318,
+    "moving_time": 318,
+    "average_speed": 3.145,
+    "split": 2,
+    "elevation_difference": 9.0,
+    "average_heartrate": 146
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 315,
+    "moving_time": 315,
+    "average_speed": 3.175,
+    "split": 3,
+    "elevation_difference": -3.0,
+    "average_heartrate": 149
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 312,
+    "moving_time": 312,
+    "average_speed": 3.205,
+    "split": 4,
+    "elevation_difference": 12.0,
+    "average_heartrate": 151
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 318,
+    "moving_time": 318,
+    "average_speed": 3.145,
+    "split": 5,
+    "elevation_difference": 6.0,
+    "average_heartrate": 152
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 309,
+    "moving_time": 309,
+    "average_speed": 3.236,
+    "split": 6,
+    "elevation_difference": -8.0,
+    "average_heartrate": 153
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 306,
+    "moving_time": 306,
+    "average_speed": 3.268,
+    "split": 7,
+    "elevation_difference": 14.0,
+    "average_heartrate": 155
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 312,
+    "moving_time": 312,
+    "average_speed": 3.205,
+    "split": 8,
+    "elevation_difference": 10.0,
+    "average_heartrate": 156
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 303,
+    "moving_time": 303,
+    "average_speed": 3.3,
+    "split": 9,
+    "elevation_difference": -5.0,
+    "average_heartrate": 158
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 294,
+    "moving_time": 294,
+    "average_speed": 3.401,
+    "split": 10,
+    "elevation_difference": 3.0,
+    "average_heartrate": 163
+   },
+   {
+    "distance": 20.0,
+    "elapsed_time": 6,
+    "moving_time": 6,
+    "average_speed": 3.333,
+    "split": 11,
+    "elevation_difference": 0.0,
+    "average_heartrate": 160
+   }
+  ],
+  "splits_standard": [
+   {
+    "distance": 1609.3,
+    "elapsed_time": 518,
+    "moving_time": 518,
+    "average_speed": 3.107,
+    "split": 1,
+    "elevation_difference": 9.5,
+    "average_heartrate": 142.8
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 507,
+    "moving_time": 507,
+    "average_speed": 3.174,
+    "split": 2,
+    "elevation_difference": 3.1,
+    "average_heartrate": 148.7
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 507,
+    "moving_time": 507,
+    "average_speed": 3.174,
+    "split": 3,
+    "elevation_difference": 14.3,
+    "average_heartrate": 151.5
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 498,
+    "moving_time": 498,
+    "average_speed": 3.232,
+    "split": 4,
+    "elevation_difference": -0.8,
+    "average_heartrate": 153.3
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 498,
+    "moving_time": 498,
+    "average_speed": 3.232,
+    "split": 5,
+    "elevation_difference": 17.6,
+    "average_heartrate": 155.8
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 482,
+    "moving_time": 482,
+    "average_speed": 3.339,
+    "split": 6,
+    "elevation_difference": -2.8,
+    "average_heartrate": 159.9
+   },
+   {
+    "distance": 363.9,
+    "elapsed_time": 107,
+    "moving_time": 107,
+    "average_speed": 3.401,
+    "split": 7,
+    "elevation_difference": 1.0,
+    "average_heartrate": 163.0
+   }
+  ],
+  "average_heartrate": 152.4,
+  "max_heartrate": 178,
+  "average_cadence": 87.1
+ },
+ {
+  "id": 1002,
+  "name": "Track intervals 6×800",
+  "sport_type": "Run",
+  "start_date_local": "2026-12-02T18:30:00Z",
+  "distance": 8400.0,
+  "moving_time": 2465,
+  "elapsed_time": 2505,
+  "total_elevation_gain": 6.0,
+  "map": {
+   "summary_polyline": "odq~H_}u\\C?C?C?C?C?C?C?C?C?C?C?C?A?C?A?C?A?AHCHAJAJAJ?JAJAL?JAL?L?J?L?L?J?L@L?J@L@J?J@J@J@JBH@H@?B?@?B?@?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?B?@?B?@?B?@?@IBI@K@K@K?K@K@M?K@M?M?K?M?M?K?MAM?KAMAK?KAKAKAKCIAIA?C?A?C?A?C?C?C?C?C?C?C?C?C?C?C?C?"
+  },
+  "splits_metric": [
+   {
+    "distance": 1000.0,
+    "elapsed_time": 318,
+    "moving_time": 318,
+    "average_speed": 3.145,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 284,
+    "moving_time": 284,
+    "average_speed": 3.521,
+    "split": 2,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 290,
+    "moving_time": 290,
+    "average_speed": 3.448,
+    "split": 3,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 281,
+    "moving_time": 281,
+    "average_speed": 3.559,
+    "split": 4,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 287,
+    "moving_time": 287,
+    "average_speed": 3.484,
+    "split": 5,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 279,
+    "moving_time": 279,
+    "average_speed": 3.584,
+    "split": 6,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 330,
+    "moving_time": 330,
+    "average_speed": 3.03,
+    "split": 7,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 300,
+    "moving_time": 300,
+    "average_speed": 3.333,
+    "split": 8,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 400.0,
+    "elapsed_time": 118,
+    "moving_time": 118,
+    "average_speed": 3.39,
+    "split": 9,
+    "elevation_difference": 0.0
+   }
+  ],
+  "splits_standard": [
+   {
+    "distance": 1609.3,
+    "elapsed_time": 491,
+    "moving_time": 491,
+    "average_speed": 3.278,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 462,
+    "moving_time": 462,
+    "average_speed": 3.483,
+    "split": 2,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 457,
+    "moving_time": 457,
+    "average_speed": 3.522,
+    "split": 3,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 473,
+    "moving_time": 473,
+    "average_speed": 3.402,
+    "split": 4,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 499,
+    "moving_time": 499,
+    "average_speed": 3.225,
+    "split": 5,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 353.3,
+    "elapsed_time": 104,
+    "moving_time": 104,
+    "average_speed": 3.397,
+    "split": 6,
+    "elevation_difference": 0.0
+   }
+  ],
+  "average_heartrate": 158.0,
+  "max_heartrate": 184,
+  "average_cadence": 89.0
+ },
+ {
+  "id": 1003,
+  "name": "Sunday long run",
+  "sport_type": "Run",
+  "start_date_local": "2026-11-29T08:05:00Z",
+  "distance": 21100.0,
+  "moving_time": 6728,
+  "elapsed_time": 6768,
+  "total_elevation_gain": 142.0,
+  "map": {
+   "summary_polyline": "odq~Hok`]}Gi@yGdBkGlFwFfJ}EjM}DxO}CjQ_CbReBbRoAlQcAdPy@tN{@zLaA`KmAnIyAdHiBbGwBpF_ChFgCnFeCzFaCnGuBdHgBzHuApIcA~Iq@lJa@rJUvJQzJO|JSdKYnKe@`Lo@vLy@rM}@rN{@tOs@rPc@hQKtQTrQ|@|PfBrOvCtMdE`KlF`HpGnDjHz@|Hy@dIiD~HkGrHwI|GoKbGgLdFeLhEeKlDmIxC}FhCcDbC_AfCd@pC~BbDlExDhGrEhHjFtHbGbHrGxF~G|D`HpB|GXnGaAzF{CbFqFbEyHdDwJfCgLjBeMrA{M`AcNp@cNh@_Nb@yM`@qM\\mMXiMRiMHiMEiMYeMs@}LsAmLoBwKqCuJoDmIiEaH}EoFgF_EkFuCeFsBwE}AaE{AeDgBgCiCkB}DoA_Gy@kIk@}Kg@oNi@yPy@sRmAySmBeTkCwSqDgRqE_PqFyLgGaIwGwD"
+  },
+  "splits_metric": [
+   {
+    "distance": 1000.0,
+    "elapsed_time": 325,
+    "moving_time": 325,
+    "average_speed": 3.077,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 320,
+    "moving_time": 320,
+    "average_speed": 3.125,
+    "split": 2,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 318,
+    "moving_time": 318,
+    "average_speed": 3.145,
+    "split": 3,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 319,
+    "moving_time": 319,
+    "average_speed": 3.135,
+    "split": 4,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 322,
+    "moving_time": 322,
+    "average_speed": 3.106,
+    "split": 5,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 317,
+    "moving_time": 317,
+    "average_speed": 3.155,
+    "split": 6,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 316,
+    "moving_time": 316,
+    "average_speed": 3.165,
+    "split": 7,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 318,
+    "moving_time": 318,
+    "average_speed": 3.145,
+    "split": 8,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 320,
+    "moving_time": 320,
+    "average_speed": 3.125,
+    "split": 9,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 321,
+    "moving_time": 321,
+    "average_speed": 3.115,
+    "split": 10,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 319,
+    "moving_time": 319,
+    "average_speed": 3.135,
+    "split": 11,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 318,
+    "moving_time": 318,
+    "average_speed": 3.145,
+    "split": 12,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 317,
+    "moving_time": 317,
+    "average_speed": 3.155,
+    "split": 13,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 320,
+    "moving_time": 320,
+    "average_speed": 3.125,
+    "split": 14,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 322,
+    "moving_time": 322,
+    "average_speed": 3.106,
+    "split": 15,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 318,
+    "moving_time": 318,
+    "average_speed": 3.145,
+    "split": 16,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 316,
+    "moving_time": 316,
+    "average_speed": 3.165,
+    "split": 17,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 315,
+    "moving_time": 315,
+    "average_speed": 3.175,
+    "split": 18,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 318,
+    "moving_time": 318,
+    "average_speed": 3.145,
+    "split": 19,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 312,
+    "moving_time": 312,
+    "average_speed": 3.205,
+    "split": 20,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 305,
+    "moving_time": 305,
+    "average_speed": 3.279,
+    "split": 21,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 100.0,
+    "elapsed_time": 30,
+    "moving_time": 30,
+    "average_speed": 3.333,
+    "split": 22,
+    "elevation_difference": 0.0
+   }
+  ],
+  "splits_standard": [
+   {
+    "distance": 1609.3,
+    "elapsed_time": 520,
+    "moving_time": 520,
+    "average_speed": 3.095,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 513,
+    "moving_time": 513,
+    "average_speed": 3.137,
+    "split": 2,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 516,
+    "moving_time": 516,
+    "average_speed": 3.119,
+    "split": 3,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 511,
+    "moving_time": 511,
+    "average_speed": 3.149,
+    "split": 4,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 511,
+    "moving_time": 511,
+    "average_speed": 3.149,
+    "split": 5,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 516,
+    "moving_time": 516,
+    "average_speed": 3.119,
+    "split": 6,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 514,
+    "moving_time": 514,
+    "average_speed": 3.131,
+    "split": 7,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 511,
+    "moving_time": 511,
+    "average_speed": 3.149,
+    "split": 8,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 516,
+    "moving_time": 516,
+    "average_speed": 3.119,
+    "split": 9,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 514,
+    "moving_time": 514,
+    "average_speed": 3.131,
+    "split": 10,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 508,
+    "moving_time": 508,
+    "average_speed": 3.168,
+    "split": 11,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 509,
+    "moving_time": 509,
+    "average_speed": 3.162,
+    "split": 12,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 496,
+    "moving_time": 496,
+    "average_speed": 3.245,
+    "split": 13,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 178.5,
+    "elapsed_time": 54,
+    "moving_time": 54,
+    "average_speed": 3.306,
+    "split": 14,
+    "elevation_difference": 0.0
+   }
+  ],
+  "average_heartrate": 149.0,
+  "max_heartrate": 171,
+  "average_cadence": 86.0
+ },
+ {
+  "id": 1004,
+  "name": "Evening walk",
+  "sport_type": "Walk",
+  "start_date_local": "2026-11-28T19:20:00Z",
+  "distance": 3100.0,
+  "moving_time": 2282,
+  "elapsed_time": 2322,
+  "total_elevation_gain": 12.0,
+  "map": {
+   "summary_polyline": "odq~Hc_x\\oB|B{AlFy@jH[tHGlGE`EUpBq@n@mANeBPkBp@aB~AkAjCk@hDQxD@zDJzDN|DN`EVdEf@|D~@~CxAhBnB\\xBs@tBuBdBuClAgCv@mAn@Lt@lBjAvDdBtE~B|DlCrBdCLjBaBdA{DXuFIeG_@wFg@wE]wDSaDGsCEqCMmC[gCk@uBs@cBs@yAi@cB[cCQsDQiF]mGw@oGsA}EkBaCwBC"
+  },
+  "splits_metric": [
+   {
+    "distance": 1000.0,
+    "elapsed_time": 735,
+    "moving_time": 735,
+    "average_speed": 1.361,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 738,
+    "moving_time": 738,
+    "average_speed": 1.355,
+    "split": 2,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 732,
+    "moving_time": 732,
+    "average_speed": 1.366,
+    "split": 3,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 100.0,
+    "elapsed_time": 74,
+    "moving_time": 74,
+    "average_speed": 1.351,
+    "split": 4,
+    "elevation_difference": 0.0
+   }
+  ],
+  "splits_standard": [
+   {
+    "distance": 1609.3,
+    "elapsed_time": 1185,
+    "moving_time": 1185,
+    "average_speed": 1.358,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1490.7,
+    "elapsed_time": 1094,
+    "moving_time": 1094,
+    "average_speed": 1.363,
+    "split": 2,
+    "elevation_difference": 0.0
+   }
+  ]
+ },
+ {
+  "id": 1005,
+  "name": "Easy shakeout",
+  "sport_type": "Run",
+  "start_date_local": "2026-11-28T09:40:00Z",
+  "distance": 5030.0,
+  "moving_time": 1752,
+  "elapsed_time": 1792,
+  "total_elevation_gain": 24.0,
+  "map": {
+   "summary_polyline": "odq~Hogx\\eBo@gBGeB\\aB`A}AzAuAlBqAzBkAbCgAfCcAjC_AtCy@|Cq@fDe@pDYzDI`EB`EPzDVtDZhDX`DT|CJ|CBdDCtDGbEEvEB~ENdF`@|Et@dEhAfDzAzBfBlAnB^pBIlBi@hB}@`BiAzAeAtA_ArAs@pAi@pAe@rAe@tAm@pA}@pAmAhA_BdAqB~@aCx@iCv@oCt@uCt@yCv@_Dt@iDt@sDl@aEb@mERuEAyEWqEo@cEcAmDwAoC_BqBgBwAcBcA}Aw@sAw@iAaA_AsA{@iB{@}B_AkCeAqCmAgCyAsB_BuA"
+  },
+  "splits_metric": [
+   {
+    "distance": 1000.0,
+    "elapsed_time": 352,
+    "moving_time": 352,
+    "average_speed": 2.841,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 348,
+    "moving_time": 348,
+    "average_speed": 2.874,
+    "split": 2,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 349,
+    "moving_time": 349,
+    "average_speed": 2.865,
+    "split": 3,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 347,
+    "moving_time": 347,
+    "average_speed": 2.882,
+    "split": 4,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 350,
+    "moving_time": 350,
+    "average_speed": 2.857,
+    "split": 5,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 30.0,
+    "elapsed_time": 10,
+    "moving_time": 10,
+    "average_speed": 3.0,
+    "split": 6,
+    "elevation_difference": 0.0
+   }
+  ],
+  "splits_standard": [
+   {
+    "distance": 1609.3,
+    "elapsed_time": 564,
+    "moving_time": 564,
+    "average_speed": 2.853,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 561,
+    "moving_time": 561,
+    "average_speed": 2.869,
+    "split": 2,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 561,
+    "moving_time": 561,
+    "average_speed": 2.869,
+    "split": 3,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 202.0,
+    "elapsed_time": 70,
+    "moving_time": 70,
+    "average_speed": 2.885,
+    "split": 4,
+    "elevation_difference": 0.0
+   }
+  ],
+  "average_heartrate": 138.0,
+  "max_heartrate": 152,
+  "average_cadence": 85.0
+ },
+ {
+  "id": 1006,
+  "name": "Hill repeats",
+  "sport_type": "Run",
+  "start_date_local": "2026-11-26T06:10:00Z",
+  "distance": 7250.0,
+  "moving_time": 2433,
+  "elapsed_time": 2473,
+  "total_elevation_gain": 188.0,
+  "map": {
+   "summary_polyline": "__p~H__u\\{@oA{@iA{@aA{@w@{@k@{@]{@O{@G{@A{@A{@A{@I{@Q{@_@{@k@{@y@{@cA{@kA{@oA{@mA?}e@eAc@eABcAh@}@bAw@rAq@zAo@|Ak@`Bg@hB_@rBQzBEbCH`CRzBVnBRdBJdB?hBIzBKnCG~CDdDXxCl@zB`AnAjA^nAMjAm@dA}@|@}@v@q@t@a@r@Wv@Uv@]t@k@p@_Al@oAd@yAd@}Ad@aBf@gBh@oBf@}B\\iCLsCGsC_@gCu@mBeAoAmAq@gA]_AWq@a@g@w@c@qAe@gBk@oBu@eB_AiA?|e@z@lAz@nAz@jAz@bAz@x@z@j@z@^z@Pz@Hz@@z@@z@@z@Fz@Nz@\\z@j@z@v@z@`Az@hAz@nA"
+  },
+  "splits_metric": [
+   {
+    "distance": 1000.0,
+    "elapsed_time": 330,
+    "moving_time": 330,
+    "average_speed": 3.03,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 350,
+    "moving_time": 350,
+    "average_speed": 2.857,
+    "split": 2,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 342,
+    "moving_time": 342,
+    "average_speed": 2.924,
+    "split": 3,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 338,
+    "moving_time": 338,
+    "average_speed": 2.959,
+    "split": 4,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 335,
+    "moving_time": 335,
+    "average_speed": 2.985,
+    "split": 5,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 331,
+    "moving_time": 331,
+    "average_speed": 3.021,
+    "split": 6,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1000.0,
+    "elapsed_time": 329,
+    "moving_time": 329,
+    "average_speed": 3.04,
+    "split": 7,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 250.0,
+    "elapsed_time": 85,
+    "moving_time": 85,
+    "average_speed": 2.941,
+    "split": 8,
+    "elevation_difference": 0.0
+   }
+  ],
+  "splits_standard": [
+   {
+    "distance": 1609.3,
+    "elapsed_time": 543,
+    "moving_time": 543,
+    "average_speed": 2.964,
+    "split": 1,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 553,
+    "moving_time": 553,
+    "average_speed": 2.91,
+    "split": 2,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 541,
+    "moving_time": 541,
+    "average_speed": 2.975,
+    "split": 3,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 1609.3,
+    "elapsed_time": 533,
+    "moving_time": 533,
+    "average_speed": 3.019,
+    "split": 4,
+    "elevation_difference": 0.0
+   },
+   {
+    "distance": 812.6,
+    "elapsed_time": 270,
+    "moving_time": 270,
+    "average_speed": 3.01,
+    "split": 5,
+    "elevation_difference": 0.0
+   }
+  ],
+  "average_heartrate": 156.0,
+  "max_heartrate": 182,
+  "average_cadence": 84.0
+ }
+]
