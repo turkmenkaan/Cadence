@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 import Testing
-@testable import Splitframe
+@testable import Cadence
 
 struct PolylineTests {
     @Test func decodesGooglesReferenceExample() {

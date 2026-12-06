@@ -17,7 +17,7 @@ struct WelcomeView: View {
                             .foregroundStyle(Theme.onAccent)
                     )
                     .accessibilityHidden(true)
-                Text("Splitframe").font(Theme.display(20))
+                Text("Cadence").font(Theme.display(20))
             }
 
             SampleCardStack(activity: store.activities.first(where: { $0.kind == .run }))

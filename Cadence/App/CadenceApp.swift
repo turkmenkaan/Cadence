@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct SplitframeApp: App {
+struct CadenceApp: App {
     @State private var store = ActivityStore()
 
     init() {

@@ -12,24 +12,24 @@
 			containerPortal = 5F0000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 5F0000000000000000000101;
-			remoteInfo = Splitframe;
+			remoteInfo = Cadence;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		5F0000000000000000000011 /* Splitframe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Splitframe.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		5F0000000000000000000012 /* SplitframeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SplitframeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F0000000000000000000011 /* Cadence.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cadence.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F0000000000000000000012 /* CadenceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CadenceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5F0000000000000000000021 /* Splitframe */ = {
+		5F0000000000000000000021 /* Cadence */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Splitframe;
+			path = Cadence;
 			sourceTree = "<group>";
 		};
-		5F0000000000000000000022 /* SplitframeTests */ = {
+		5F0000000000000000000022 /* CadenceTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SplitframeTests;
+			path = CadenceTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -55,8 +55,8 @@
 		5F0000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				5F0000000000000000000021 /* Splitframe */,
-				5F0000000000000000000022 /* SplitframeTests */,
+				5F0000000000000000000021 /* Cadence */,
+				5F0000000000000000000022 /* CadenceTests */,
 				5F0000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,8 +64,8 @@
 		5F0000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5F0000000000000000000011 /* Splitframe.app */,
-				5F0000000000000000000012 /* SplitframeTests.xctest */,
+				5F0000000000000000000011 /* Cadence.app */,
+				5F0000000000000000000012 /* CadenceTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,9 +73,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5F0000000000000000000101 /* Splitframe */ = {
+		5F0000000000000000000101 /* Cadence */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5F0000000000000000000401 /* Build configuration list for PBXNativeTarget "Splitframe" */;
+			buildConfigurationList = 5F0000000000000000000401 /* Build configuration list for PBXNativeTarget "Cadence" */;
 			buildPhases = (
 				5F0000000000000000000041 /* Sources */,
 				5F0000000000000000000031 /* Frameworks */,
@@ -86,16 +86,16 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				5F0000000000000000000021 /* Splitframe */,
+				5F0000000000000000000021 /* Cadence */,
 			);
-			name = Splitframe;
-			productName = Splitframe;
-			productReference = 5F0000000000000000000011 /* Splitframe.app */;
+			name = Cadence;
+			productName = Cadence;
+			productReference = 5F0000000000000000000011 /* Cadence.app */;
 			productType = "com.apple.product-type.application";
 		};
-		5F0000000000000000000102 /* SplitframeTests */ = {
+		5F0000000000000000000102 /* CadenceTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5F0000000000000000000402 /* Build configuration list for PBXNativeTarget "SplitframeTests" */;
+			buildConfigurationList = 5F0000000000000000000402 /* Build configuration list for PBXNativeTarget "CadenceTests" */;
 			buildPhases = (
 				5F0000000000000000000042 /* Sources */,
 				5F0000000000000000000032 /* Frameworks */,
@@ -107,11 +107,11 @@
 				5F0000000000000000000311 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				5F0000000000000000000022 /* SplitframeTests */,
+				5F0000000000000000000022 /* CadenceTests */,
 			);
-			name = SplitframeTests;
-			productName = SplitframeTests;
-			productReference = 5F0000000000000000000012 /* SplitframeTests.xctest */;
+			name = CadenceTests;
+			productName = CadenceTests;
+			productReference = 5F0000000000000000000012 /* CadenceTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -133,7 +133,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5F0000000000000000000400 /* Build configuration list for PBXProject "Splitframe" */;
+			buildConfigurationList = 5F0000000000000000000400 /* Build configuration list for PBXProject "Cadence" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -147,8 +147,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5F0000000000000000000101 /* Splitframe */,
-				5F0000000000000000000102 /* SplitframeTests */,
+				5F0000000000000000000101 /* Cadence */,
+				5F0000000000000000000102 /* CadenceTests */,
 			);
 		};
 /* End PBXProject section */
@@ -190,7 +190,7 @@
 /* Begin PBXTargetDependency section */
 		5F0000000000000000000311 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 5F0000000000000000000101 /* Splitframe */;
+			target = 5F0000000000000000000101 /* Cadence */;
 			targetProxy = 5F0000000000000000000301 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -251,8 +251,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Splitframe;
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Splitframe saves the graphics you make to your photo library.";
+				INFOPLIST_KEY_CFBundleDisplayName = Cadence;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Cadence saves the graphics you make to your photo library.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
@@ -263,7 +263,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = app.splitframe.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = app.cadence.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -279,8 +279,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Splitframe;
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Splitframe saves the graphics you make to your photo library.";
+				INFOPLIST_KEY_CFBundleDisplayName = Cadence;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Cadence saves the graphics you make to your photo library.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
@@ -291,7 +291,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = app.splitframe.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = app.cadence.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -309,12 +309,12 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = app.splitframe.ios.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.cadence.ios.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Splitframe.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Splitframe";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Cadence.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Cadence";
 			};
 			name = Debug;
 		};
@@ -326,19 +326,19 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = app.splitframe.ios.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.cadence.ios.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Splitframe.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Splitframe";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Cadence.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Cadence";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5F0000000000000000000400 /* Build configuration list for PBXProject "Splitframe" */ = {
+		5F0000000000000000000400 /* Build configuration list for PBXProject "Cadence" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5F0000000000000000000501 /* Debug */,
@@ -347,7 +347,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5F0000000000000000000401 /* Build configuration list for PBXNativeTarget "Splitframe" */ = {
+		5F0000000000000000000401 /* Build configuration list for PBXNativeTarget "Cadence" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5F0000000000000000000511 /* Debug */,
@@ -356,7 +356,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5F0000000000000000000402 /* Build configuration list for PBXNativeTarget "SplitframeTests" */ = {
+		5F0000000000000000000402 /* Build configuration list for PBXNativeTarget "CadenceTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5F0000000000000000000521 /* Debug */,

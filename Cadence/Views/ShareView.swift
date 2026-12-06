@@ -68,7 +68,7 @@ struct ShareView: View {
         PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
             guard status == .authorized || status == .limited else {
                 Task { @MainActor in
-                    saveState = .failed("Splitframe can't save to Photos. Allow it in Settings › Privacy › Photos.")
+                    saveState = .failed("Cadence can't save to Photos. Allow it in Settings › Privacy › Photos.")
                 }
                 return
             }
