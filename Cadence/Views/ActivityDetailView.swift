@@ -65,7 +65,7 @@ struct ActivityDetailView: View {
             }
             Spacer()
             Link("View on Strava", destination: URL(string: "https://www.strava.com/activities/\(activity.id)")!)
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(Theme.strava)
                 .frame(minHeight: 44)
         }

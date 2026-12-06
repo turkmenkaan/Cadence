@@ -69,6 +69,16 @@ extension Activity {
     enum Kind: String, CaseIterable, Identifiable {
         case run = "Run", ride = "Ride", walk = "Walk", other = "Other"
         var id: String { rawValue }
+
+        /// SF Symbol for the sport, where there's no route to draw.
+        var symbol: String {
+            switch self {
+            case .run: "figure.run"
+            case .ride: "figure.outdoor.cycle"
+            case .walk: "figure.walk"
+            case .other: "figure.mixed.cardio"
+            }
+        }
     }
 
     var kind: Kind {

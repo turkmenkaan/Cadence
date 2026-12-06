@@ -100,11 +100,14 @@ struct ActivityListView: View {
                         .buttonStyle(.plain)
                     }
                 }
-                Text("Pull down to sync · Powered by Strava")
-                    .font(.system(size: 12))
-                    .foregroundStyle(Theme.tertiary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 4)
+                VStack(spacing: 10) {
+                    Text("Pull down to sync")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Theme.tertiary)
+                    PoweredByStrava()
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.top, 4)
             }
         }
     }
@@ -205,7 +208,16 @@ private struct ActivityRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            RouteView(coordinates: activity.route, lineWidth: 2.5, showsStart: false)
+            Group {
+                if activity.route.isEmpty {
+                    // No GPS (treadmill, track or manual entry): show the sport instead.
+                    Image(systemName: activity.kind.symbol)
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundStyle(Theme.tertiary)
+                } else {
+                    RouteView(coordinates: activity.route, lineWidth: 2.5, showsStart: false)
+                }
+            }
                 .padding(10)
                 .frame(width: 60, height: 60)
                 .background(Theme.raised, in: .rect(cornerRadius: 12))

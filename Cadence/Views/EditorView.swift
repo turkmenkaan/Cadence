@@ -15,12 +15,17 @@ struct EditorView: View {
     init(activity: Activity) {
         self.activity = activity
         var options = GraphicOptions(look: .load())
-        if !GraphicTemplate.available(for: activity).contains(options.template) { options.template = .classic }
+        if activity.route.isEmpty {
+            // No GPS (treadmill, track, manual): start on the design that doesn't need a route.
+            options.template = .track
+        } else if !GraphicTemplate.available(for: activity).contains(options.template) {
+            options.template = .classic
+        }
         _options = State(initialValue: options)
     }
 
     /// Height reserved for the preview, so the controls stay put when the size changes.
-    private let previewHeight: CGFloat = 480
+    private let previewHeight: CGFloat = 450
 
     /// Fits the preview into `previewHeight` and the screen width.
     private var previewScale: CGFloat {
@@ -40,7 +45,14 @@ struct EditorView: View {
             preview
                 .frame(height: previewHeight)
                 .padding(.top, 8)
-                .padding(.bottom, 20)
+                .padding(.bottom, 10)
+            HStack {
+                photoControl
+                Spacer()
+                sizeMenu
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 8)
             controls
             Spacer(minLength: 0)
         }
@@ -100,31 +112,6 @@ struct EditorView: View {
                         .transition(.opacity)
                 }
             }
-            .overlay(alignment: .topLeading) {
-                Group {
-                    if options.background == nil {
-                        PhotosPicker(selection: $photoItem, matching: .images) {
-                            Label("Add photo", systemImage: "photo").modifier(PreviewChip())
-                        }
-                    } else {
-                        Menu {
-                            PhotosPicker(selection: $photoItem, matching: .images) {
-                                Label("Choose another photo", systemImage: "photo.on.rectangle")
-                            }
-                            Button("Reset position", systemImage: "arrow.counterclockwise") { resetFraming() }
-                                .disabled(options.photoScale == 1 && options.photoOffset == .zero)
-                            Button("Remove photo", systemImage: "trash", role: .destructive) {
-                                photoItem = nil
-                                options.background = nil
-                                resetFraming()
-                            }
-                        } label: {
-                            Label("Photo", systemImage: "photo").modifier(PreviewChip())
-                        }
-                    }
-                }
-                .padding(10)
-            }
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Graphic preview")
             .accessibilityActions {
@@ -176,24 +163,32 @@ struct EditorView: View {
 
     private var controls: some View {
         VStack(spacing: 12) {
-            ScrollView(.horizontal) {
-                HStack(spacing: 8) {
-                    ForEach(GraphicTemplate.available(for: activity)) { template in
-                        TemplateButton(template: template, isOn: options.template == template) {
-                            options.template = template
+            ScrollViewReader { reader in
+                ScrollView(.horizontal) {
+                    HStack(spacing: 8) {
+                        ForEach(GraphicTemplate.available(for: activity)) { template in
+                            TemplateButton(template: template, isOn: options.template == template) {
+                                options.template = template
+                            }
+                            .id(template)
                         }
                     }
                 }
+                .contentMargins(.horizontal, 16, for: .scrollContent)
+                .scrollIndicators(.hidden)
+                // Brings the chosen design into view, e.g. Track picked for a run without GPS.
+                .task {
+                    // After the first layout pass, or the strip has no width to scroll yet.
+                    try? await Task.sleep(for: .milliseconds(100))
+                    reader.scrollTo(options.template, anchor: .center)
+                }
             }
-            .contentMargins(.horizontal, 16, for: .scrollContent)
-            .scrollIndicators(.hidden)
             HStack(spacing: 4) {
                 RowLabel("Color")
+                Spacer(minLength: 0)
                 ForEach(GraphicStyle.allCases) { style in
                     StyleSwatch(style: style, isOn: options.style == style) { options.style = style }
                 }
-                Spacer(minLength: 0)
-                sizeMenu
             }
             .padding(.horizontal, 16)
             HStack(spacing: 8) {
@@ -206,6 +201,30 @@ struct EditorView: View {
         }
     }
 
+    /// "Add photo", or a menu to change, reframe or remove the one chosen.
+    @ViewBuilder private var photoControl: some View {
+        if options.background == nil {
+            PhotosPicker(selection: $photoItem, matching: .images) {
+                Label("Add photo", systemImage: "photo").modifier(ControlChip())
+            }
+        } else {
+            Menu {
+                PhotosPicker(selection: $photoItem, matching: .images) {
+                    Label("Choose another photo", systemImage: "photo.on.rectangle")
+                }
+                Button("Reset position", systemImage: "arrow.counterclockwise") { resetFraming() }
+                    .disabled(options.photoScale == 1 && options.photoOffset == .zero)
+                Button("Remove photo", systemImage: "trash", role: .destructive) {
+                    photoItem = nil
+                    options.background = nil
+                    resetFraming()
+                }
+            } label: {
+                Label("Photo", systemImage: "photo").modifier(ControlChip())
+            }
+        }
+    }
+
     private var sizeMenu: some View {
         Menu {
             Picker("Size", selection: $options.size) {
@@ -214,17 +233,12 @@ struct EditorView: View {
                 }
             }
         } label: {
-            HStack(spacing: 4) {
-                Text(options.size.ratio).monospacedDigit()
+            HStack(spacing: 6) {
+                Image(systemName: "aspectratio")
+                Text("\(options.size.rawValue) \(options.size.ratio)").monospacedDigit()
                 Image(systemName: "chevron.up.chevron.down").font(.system(size: 10, weight: .bold))
             }
-            .font(.system(size: 14, weight: .semibold))
-            .foregroundStyle(Theme.text)
-            .padding(.horizontal, 12)
-            .frame(minHeight: 36)
-            .background(Theme.surface, in: .capsule)
-            .frame(minHeight: 44)
-            .contentShape(.rect)
+            .modifier(ControlChip())
         }
         .accessibilityLabel("Size")
         .accessibilityValue("\(options.size.rawValue), \(options.size.ratio)")
@@ -317,21 +331,34 @@ private struct TemplateButton: View {
             case .heart:
                 p.move(to: pt(0, 0.6))
                 for (x, y) in [(0.3, 0.6), (0.42, 0.05), (0.56, 1), (0.66, 0.6), (1, 0.6)] { p.addLine(to: pt(x, y)) }
+            case .card:
+                p.addRect(CGRect(origin: pt(0, 0), size: CGSize(width: r.width, height: r.height * 0.55)))
+                p.move(to: pt(0, 0.8)); p.addLine(to: pt(0.7, 0.8))
+                p.move(to: pt(0, 1)); p.addLine(to: pt(0.4, 1))
+            case .stamp:
+                p.addEllipse(in: CGRect(origin: pt(0.62, 0), size: CGSize(width: r.height * 0.5, height: r.height * 0.5)))
+                p.move(to: pt(0, 0.75)); p.addLine(to: pt(0.65, 0.75))
+                p.move(to: pt(0, 1)); p.addLine(to: pt(1, 1))
+            case .track:
+                p.addRoundedRect(in: CGRect(origin: pt(0.1, 0.2), size: CGSize(width: r.width * 0.8, height: r.height * 0.6)),
+                                 cornerSize: CGSize(width: r.height * 0.3, height: r.height * 0.3))
             }
             return p
         }
     }
 }
 
-/// Dark capsule for the buttons that sit on top of the preview.
-private struct PreviewChip: ViewModifier {
+/// Capsule for the photo and size buttons under the preview.
+private struct ControlChip: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 13, weight: .semibold))
+            .font(.system(size: 14, weight: .semibold))
             .foregroundStyle(Theme.text)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 14)
             .frame(minHeight: 36)
-            .background(.black.opacity(0.6), in: .capsule)
+            .background(Theme.surface, in: .capsule)
+            .frame(minHeight: 44)
+            .contentShape(.rect)
     }
 }
 

@@ -2,8 +2,8 @@ import SwiftUI
 import UIKit
 
 enum GraphicTemplate: String, CaseIterable, Identifiable, Codable {
-    case classic = "Classic", headline = "Headline", route = "Route", stack = "Stack"
-    case splits = "Splits", climb = "Climb", heart = "Heart", minimal = "Minimal"
+    case classic = "Classic", headline = "Headline", card = "Card", route = "Route", stack = "Stack"
+    case stamp = "Stamp", track = "Track", splits = "Splits", climb = "Climb", heart = "Heart", minimal = "Minimal"
     var id: String { rawValue }
 
     /// The templates that have something to show for `activity`: the chart templates
@@ -13,6 +13,7 @@ enum GraphicTemplate: String, CaseIterable, Identifiable, Codable {
             switch template {
             case .splits, .climb: activity.fullSplits(.kilometers).count > 1
             case .heart: activity.averageHeartrate != nil
+            case .route: !activity.route.isEmpty
             default: true
             }
         }
@@ -150,7 +151,13 @@ struct GraphicCanvas: View {
     private var hasPhoto: Bool { options.background != nil }
     /// White over photos; the style's own text color on its plain background.
     private var ink: Color { hasPhoto ? .white : style.ink }
-    private var heartColor: Color { style == .ember ? style.accent : Theme.heart }
+    private var heartColor: Color {
+        switch style {
+        case .ember: style.accent
+        case .clay: Color(hex: 0xFFB4A5)
+        default: Theme.heart
+        }
+    }
 
     @ViewBuilder private var backdrop: some View {
         if let image = options.background {
@@ -171,6 +178,15 @@ struct GraphicCanvas: View {
         switch options.template {
         case .headline:
             EmptyView()
+        case .card:
+            // Only the name chip over the photo needs help.
+            LinearGradient(colors: [.black.opacity(0.35), .clear], startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.25))
+        case .track:
+            Color.black.opacity(0.35)
+        case .stamp:
+            LinearGradient(stops: [.init(color: .black.opacity(0.3), location: 0), .init(color: .clear, location: 0.3),
+                                   .init(color: .clear, location: 0.55), .init(color: .black.opacity(0.6), location: 1)],
+                           startPoint: .top, endPoint: .bottom)
         case .stack:
             LinearGradient(colors: [.black.opacity(0.6), .clear], startPoint: .leading, endPoint: UnitPoint(x: 0.75, y: 0.5))
         case .route:
@@ -186,6 +202,9 @@ struct GraphicCanvas: View {
         switch options.template {
         case .classic: classic
         case .headline: headline
+        case .card: card
+        case .stamp: stamp
+        case .track: track
         case .route: routeLayout
         case .stack: stack
         case .splits: splitsLayout
@@ -230,6 +249,47 @@ struct GraphicCanvas: View {
         HStack(alignment: .top, spacing: 22) {
             ForEach(list ?? stats) { statItem($0) }
         }
+    }
+
+    /// Stats as small labels over Space Mono values, in equal columns.
+    private func monoStats(_ list: [Stat], centered: Bool = false, size: CGFloat = 15) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            ForEach(list) { stat in
+                VStack(alignment: centered ? .center : .leading, spacing: 3) {
+                    Text(stat.label.uppercased()).font(.system(size: 10, weight: .bold)).tracking(1.2).opacity(0.7)
+                    Text(stat.value).font(Theme.mono(size, bold: true)).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
+            }
+        }
+    }
+
+    /// Hairline that separates a stats row from what's above it.
+    private func rule(_ color: Color) -> some View {
+        Rectangle().fill(color.opacity(0.3)).frame(height: 1)
+    }
+
+    /// Pace, heart rate, elevation or time: the stats the data-style templates show, as the
+    /// editor's switches allow, at most three.
+    private var dataStats: [Stat] {
+        var list: [Stat] = []
+        if options.showPace, let pace = activity.averagePace(unit) { list.append(Stat(value: "\(Format.pace(pace))/\(unit.symbol)", label: "pace")) }
+        if let hr = activity.averageHeartrate { list.append(Stat(value: "\(Int(hr.rounded())) bpm", label: "avg hr")) }
+        // A flat run (track, treadmill) shows its time instead of "+0".
+        if options.showElevation && activity.totalElevationGain >= 1 {
+            list.append(Stat(value: "+\(Format.elevation(activity.totalElevationGain, unit))", label: "elev"))
+        }
+        if options.showTime { list.append(Stat(value: Format.duration(activity.movingTime), label: "time")) }
+        return Array(list.prefix(3))
+    }
+
+    /// "THU 18:10", in the activity's local time.
+    private var dayAndTime: String {
+        let formatter = DateFormatter()
+        formatter.timeZone = TimeZone(identifier: "UTC")
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "EEE HH:mm"
+        return formatter.string(from: activity.startDateLocal).uppercased()
     }
 
     private func route(width: CGFloat, showsStart: Bool = false) -> some View {
@@ -287,6 +347,137 @@ struct GraphicCanvas: View {
             .background(style.panel)
             .foregroundStyle(style.ink)
         }
+    }
+
+    /// Photo on top, untouched; name, distance and stats on a solid card below.
+    private var card: some View {
+        VStack(spacing: 0) {
+            ZStack(alignment: .topLeading) {
+                if !hasPhoto {
+                    route(width: pick(6, 5, 4), showsStart: true)
+                        .padding(.horizontal, 56).padding(.vertical, pick(48, 30, 22))
+                }
+                Text(Format.shortDate(activity.startDateLocal).uppercased())
+                    .font(Theme.mono(11, bold: true))
+                    .padding(.horizontal, 8).padding(.vertical, 4)
+                    .background(.black.opacity(hasPhoto ? 0.55 : 0.25), in: .rect(cornerRadius: 4))
+                    .foregroundStyle(.white)
+                    .padding(16)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            VStack(alignment: .leading, spacing: pick(14, 10, 8)) {
+                Text(activity.name)
+                    .font(Theme.display(pick(22, 20, 18)))
+                    .lineLimit(1)
+                HStack(alignment: .lastTextBaseline) {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(Format.distance(activity.distance, unit)).font(Theme.display(pick(54, 46, 38)))
+                        Text(unit.symbol).font(Theme.display(pick(20, 17, 15)))
+                    }
+                    .tracking(-1)
+                    .foregroundStyle(style.accent)
+                    Spacer()
+                    if hasPhoto && !activity.route.isEmpty {
+                        route(width: 3).frame(width: pick(70, 60, 50), height: pick(48, 40, 32))
+                    }
+                }
+                if !dataStats.isEmpty {
+                    rule(style.ink)
+                    monoStats(dataStats)
+                }
+            }
+            .padding(.horizontal, 22).padding(.top, pick(20, 16, 12)).padding(.bottom, pick(26, 18, 14))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(style.panel)
+            .foregroundStyle(style.ink)
+        }
+    }
+
+    /// A round distance badge in the corner; the name and stats along the bottom.
+    private var stamp: some View {
+        let badge: CGFloat = pick(96, 84, 76)
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .top) {
+                Text(dayAndTime).font(Theme.mono(12, bold: true)).padding(.top, 6)
+                Spacer()
+                VStack(spacing: 0) {
+                    Text(Format.distance(activity.distance, unit)).font(Theme.mono(badge * 0.24, bold: true))
+                        .minimumScaleFactor(0.6).lineLimit(1)
+                    Text(unit.symbol.uppercased()).font(.system(size: badge * 0.13, weight: .bold)).tracking(1.5)
+                }
+                .padding(10)
+                .frame(width: badge, height: badge)
+                .background(Circle().fill(hasPhoto ? Color.black.opacity(0.5) : style.panel))
+                .overlay(Circle().strokeBorder(style.accent, lineWidth: 2.5))
+            }
+            Spacer()
+            Text(activity.name)
+                .font(Theme.display(pick(28, 24, 22)))
+                .tracking(-0.4)
+                .lineLimit(2)
+                .shadow(color: .black.opacity(hasPhoto ? 0.25 : 0), radius: 6, y: 2)
+                .padding(.bottom, 12)
+            if !dataStats.isEmpty {
+                rule(ink).padding(.bottom, 10)
+                monoStats(dataStats)
+            }
+        }
+        .padding(.horizontal, 22).padding(.top, 22).padding(.bottom, pick(28, 22, 20))
+    }
+
+    /// Inside a thin frame: the name, a centered distance and the route, or a running-track
+    /// oval for runs without GPS.
+    private var track: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text(activity.kind.rawValue.uppercased())
+                Spacer()
+                Text(dayAndTime)
+            }
+            .font(Theme.mono(11, bold: true))
+            .tracking(0.6)
+            Spacer()
+            VStack(spacing: pick(10, 8, 6)) {
+                Text(activity.name.uppercased())
+                    .font(.system(size: 12, weight: .bold))
+                    .tracking(2)
+                    .foregroundStyle(style.accent)
+                    .lineLimit(1)
+                    .padding(.horizontal, 8)
+                    .shadow(color: .black.opacity(hasPhoto ? 0.6 : 0), radius: 4)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(Format.distance(activity.distance, unit)).font(Theme.display(pick(64, 56, 48)))
+                    Text(unit.symbol).font(Theme.display(pick(22, 20, 17)))
+                }
+                .tracking(-1.2)
+                .shadow(color: .black.opacity(hasPhoto ? 0.25 : 0), radius: 6, y: 2)
+                Group {
+                    if activity.route.isEmpty {
+                        TrackOval()
+                            .stroke(style.accent, style: StrokeStyle(lineWidth: 3))
+                            .overlay(alignment: .topLeading) {
+                                GeometryReader { geo in
+                                    Circle().fill(ink)
+                                        .frame(width: 8, height: 8)
+                                        .position(x: geo.size.width * 0.3, y: 0)
+                                }
+                            }
+                            .frame(width: pick(120, 104, 90), height: pick(40, 34, 30))
+                    } else {
+                        route(width: 4, showsStart: true).frame(width: pick(170, 120, 90), height: pick(120, 80, 54))
+                    }
+                }
+                .padding(.top, pick(8, 4, 2))
+            }
+            Spacer()
+            if !dataStats.isEmpty {
+                rule(ink).padding(.bottom, 10)
+                monoStats(dataStats, centered: true, size: 14)
+            }
+        }
+        .padding(14)
+        .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(ink.opacity(0.45), lineWidth: 1))
+        .padding(12)
     }
 
     private var routeLayout: some View {

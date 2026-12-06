@@ -12,12 +12,18 @@ enum Theme {
     static let accent = Color(hex: 0xD4FF3A)
     static let onAccent = Color(hex: 0x0E0F12)
     static let heart = Color(hex: 0xFF7A59)
-    static let strava = Color(hex: 0xFC4C02)
+    /// Strava's orange, which its guidelines require for "View on Strava" links.
+    static let strava = Color(hex: 0xFC5200)
     static let mutedBar = Color(hex: 0x3A3F49)
 
     /// Space Grotesk, the display face for headings and big numbers.
     static func display(_ size: CGFloat, weight: Font.Weight = .bold) -> Font {
         .custom("Space Grotesk", size: size).weight(weight)
+    }
+
+    /// Space Mono, for the small "data" stats on some graphics.
+    static func mono(_ size: CGFloat, bold: Bool = false) -> Font {
+        .custom(bold ? "SpaceMono-Bold" : "SpaceMono-Regular", size: size)
     }
 
     /// Registers the bundled fonts once, before any view draws.
@@ -36,6 +42,17 @@ extension Color {
                   green: Double((hex >> 8) & 0xFF) / 255,
                   blue: Double(hex & 0xFF) / 255,
                   opacity: opacity)
+    }
+}
+
+/// Strava's "Powered by Strava" logo, unmodified. Kept small so it never outranks the app's name.
+struct PoweredByStrava: View {
+    var body: some View {
+        Image("PoweredByStrava")
+            .resizable()
+            .scaledToFit()
+            .frame(height: 11)
+            .accessibilityLabel("Powered by Strava")
     }
 }
 

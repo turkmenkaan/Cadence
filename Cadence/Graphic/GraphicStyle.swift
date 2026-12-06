@@ -3,7 +3,7 @@ import SwiftUI
 /// The graphic's colors: the background when there is no photo, the text, the accent used
 /// for routes and highlights, and the solid panel some templates sit on.
 enum GraphicStyle: String, CaseIterable, Identifiable, Codable {
-    case slate = "Slate", midnight = "Midnight", paper = "Paper", ember = "Ember", forest = "Forest"
+    case slate = "Slate", midnight = "Midnight", paper = "Paper", ember = "Ember", forest = "Forest", clay = "Clay"
 
     var id: String { rawValue }
 
@@ -15,6 +15,7 @@ enum GraphicStyle: String, CaseIterable, Identifiable, Codable {
         case .paper: [Color(hex: 0xF6F3EC), Color(hex: 0xE9E4D8)]
         case .ember: [Color(hex: 0xC2410C), Color(hex: 0x2A0E07)]
         case .forest: [Color(hex: 0x3B6B52), Color(hex: 0x0D1C15)]
+        case .clay: [Color(hex: 0x8C3B2B), Color(hex: 0x1A1110)]
         }
     }
 
@@ -23,6 +24,7 @@ enum GraphicStyle: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .paper: Color(hex: 0x15161A)
         case .forest: Color(hex: 0xF3F1E7)
+        case .clay: Color(hex: 0xFFF1EC)
         default: .white
         }
     }
@@ -35,6 +37,7 @@ enum GraphicStyle: String, CaseIterable, Identifiable, Codable {
         case .paper: Color(hex: 0xF0531C)
         case .ember: Color(hex: 0xFFC46B)
         case .forest: Color(hex: 0xE4F28A)
+        case .clay: Color(hex: 0xA0CFD4)
         }
     }
 
@@ -46,6 +49,7 @@ enum GraphicStyle: String, CaseIterable, Identifiable, Codable {
         case .paper: Color(hex: 0xFBF9F4)
         case .ember: Color(hex: 0x1F0A05)
         case .forest: Color(hex: 0x0F2018)
+        case .clay: Color(hex: 0x231715)
         }
     }
 

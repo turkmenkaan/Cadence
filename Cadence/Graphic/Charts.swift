@@ -66,3 +66,10 @@ extension Activity {
         ((unit == .kilometers ? splitsMetric : splitsStandard) ?? []).compactMap(\.averageHeartrate)
     }
 }
+
+/// A running track seen from above: a stadium shape (two straights joined by half circles).
+struct TrackOval: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path(roundedRect: rect, cornerRadius: rect.height / 2)
+    }
+}

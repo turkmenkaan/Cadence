@@ -11,14 +11,10 @@ struct WelcomeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             HStack(spacing: 10) {
-                RoundedRectangle(cornerRadius: 9)
-                    .fill(Theme.accent)
+                Image("AppMark")
+                    .resizable()
                     .frame(width: 32, height: 32)
-                    .overlay(
-                        Image(systemName: "chart.line.uptrend.xyaxis")
-                            .font(.system(size: 15, weight: .bold))
-                            .foregroundStyle(Theme.onAccent)
-                    )
+                    .clipShape(.rect(cornerRadius: 8, style: .continuous))
                     .accessibilityHidden(true)
                 Text("Cadence").font(Theme.display(20))
             }
@@ -41,7 +37,11 @@ struct WelcomeView: View {
             Spacer(minLength: 0)
 
             VStack(spacing: 8) {
-                if let message = connectError ?? store.notice {
+                if isConnecting {
+                    ProgressView()
+                        .frame(maxWidth: .infinity)
+                        .padding(.bottom, 4)
+                } else if let message = connectError ?? store.notice {
                     Text(message)
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.heart)
@@ -49,25 +49,23 @@ struct WelcomeView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.bottom, 4)
                 }
-                // Placeholder: the real app must use Strava's official button image.
+                // Strava's official button, unmodified at its required 48 pt height.
                 Button(action: connect) {
-                    if isConnecting {
-                        ProgressView().tint(.white)
-                    } else {
-                        Text("Connect with Strava")
-                    }
+                    Image("StravaConnect")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 48)
                 }
-                .buttonStyle(PrimaryButtonStyle(fill: Theme.strava, label: .white))
-                .disabled(isConnecting)
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel("Connect with Strava")
                 Button("Try it with a sample run") {
                     if let sample = store.activities.first { onTrySample(sample) }
                 }
                 .font(.system(size: 15, weight: .semibold))
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .disabled(store.activities.isEmpty)
-                Text("Powered by Strava")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Theme.tertiary)
+                PoweredByStrava()
             }
         }
         .padding(.horizontal, 24)
@@ -78,6 +76,7 @@ struct WelcomeView: View {
     }
 
     private func connect() {
+        guard !isConnecting else { return }
         connectError = nil
         isConnecting = true
         Task {
